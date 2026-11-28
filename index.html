@@ -517,9 +517,10 @@ img{max-width:100%}
 
   <footer class="foot">
     <p>Tốc độ trên trang là tốc độ thực đọc từ OBD, thường thấp hơn kim đồng hồ trên xe vài km/h; máy bắn tốc độ cũng đo tốc độ thực. Số chuyển vàng khi còn 3 km/h là chạm giới hạn, chuyển đỏ và bíp khi đã vượt.</p>
-    <p>Bản 5.3 · 15/11/2026. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
+    <p>Bản 5.4 · 28/11/2026. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
     <p>Cảnh báo thiếu nước làm mát, nước rửa kính, dầu máy và lỗi lốp lấy từ lịch sử thông báo của xe, nên chỉ hiện sau khi xe đã báo trên đồng hồ. Áp suất và nhiệt độ 4 lốp đọc từ hộp DSC, nơi chứa chức năng theo dõi áp suất lốp trên F30; đã đối chiếu với iDrive ngày 8/11. Số chỉ cập nhật khi xe chạy, giống iDrive.</p>
     <p>Khi xe tắt máy, trang tự ngừng đọc và ngắt vLinker để không giữ các hộp điều khiển của xe thức, có thể tắt trong Cài đặt. Cổng OBD luôn có điện nên trang không cắt điện vLinker được; vLinker tự ngủ khi không còn ai kết nối và tự thức khi nổ máy.</p>
+    <p>Bản 5.4: thẻ Lỗi hộp điều khiển hiện tên tiếng Việt cho các mã đã tra được (pin chìa khóa, gương chiếu hậu trong, vô lăng, FlexRay, bộ nhớ lỗi đầy).</p>
     <p>Bản 5.3: mục Thông báo của xe hiện cả các thông báo về tình trạng xe trong 300 km gần nhất (pin chìa khóa, má phanh, đèn, bảo dưỡng), không chỉ trong chuyến; tính đúng số km của lịch sử thông báo (thấp hơn số trên đồng hồ 3 km). Quét lỗi ghi rõ bao nhiêu hộp trả lời và chờ đúng cách khi hộp báo đang bận. Bluetooth không còn ghi chồng lệnh; tự thử kết nối lại một lần; tắt cử chỉ kéo xuống để tải lại trang.</p>
     <p>Bản 5.2: màn hình ngang dạng buồng lái, tự đổi khi xoay điện thoại; nút xoay cạnh nút toàn màn hình để khóa ngang mà không cần bật tự động xoay.</p>
     <p>Bản 5 thêm: đèn check engine và mã lỗi động cơ (mã OBD chuẩn), ắc quy và máy phát, nhắc máy còn nguội, lốp nóng bất thường, lốp xì chậm (cần vài ngày dữ liệu), thông báo mới của xe trong chuyến, mức xăng nếu xe trả lời. Tên thông báo theo danh sách CC-ID công khai, có thể chưa đúng hết với F30.</p>
@@ -530,7 +531,7 @@ img{max-width:100%}
 <script>
 (function(){
 'use strict';
-const VERSION='Bản 5.3';
+const VERSION='Bản 5.4';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(v,d=0)=>(v==null||!isFinite(v))?'--':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1095,6 +1096,16 @@ function saveFaults(){try{localStorage.setItem(FAULT_KEY,JSON.stringify({last:fa
 const ecuName=a=>ECU_NAMES[a]||('Hộp 0x'+hx(a));
 const hex6=c=>c.toString(16).toUpperCase().padStart(6,'0');
 function faultState(st){return st&1?'đang có':st&8?'đã xác nhận':st&4?'chờ xác nhận':'đã qua';}
+/* Tên lỗi đã tra được cho xe này (hộp:mã). BMW không công khai bảng tên lỗi; tên lấy từ kết quả quét ISTA người dùng đăng trên diễn đàn. */
+const FAULT_TEXT={
+  '40:804415':'pin chìa khóa yếu',
+  '40:80444D':'gương chiếu hậu trong: điện áp thấp',
+  '40:030411':'vô lăng đa chức năng: sai loại so với mã hóa',
+  '10:CD0487':'đồng bộ đường FlexRay thất bại',
+  '10:801C20':'bộ nhớ lỗi trung tâm đầy',
+};
+const fName=(a,c)=>FAULT_TEXT[hx(a)+':'+hex6(c)]||'';
+const fLabel=(a,x)=>{const n=fName(a,x.c);return hex6(x.c)+(n?' '+n:'')+' ('+faultState(x.s)+')';};
 async function readEcuFaults(ecu){
   const r=await uds(ecu,[0x19,0x02,0x0D]);
   if(!r)return{none:true};
@@ -1111,7 +1122,7 @@ async function scanFaults(){
   const miss=[];
   const one=async a=>{
     const r=await readEcuFaults(a);
-    if(r.recs){res.ecus[a]=r.recs;if(r.recs.length)log(ecuName(a)+': '+r.recs.map(x=>hex6(x.c)+' ('+faultState(x.s)+')').join(', '));return true;}
+    if(r.recs){res.ecus[a]=r.recs;if(r.recs.length)log(ecuName(a)+': '+r.recs.map(x=>fLabel(a,x)).join(', '));return true;}
     if(r.nrc!=null){res.ecus[a]={nrc:r.nrc};return true;}
     if(r.bad)log(short(a)+' trả lời lạ: '+hexs(r.raw.slice(0,12)));
     return false;
@@ -1144,7 +1155,7 @@ function renderFaults(){
   for(const a of FAULT_ECUS){
     const v=faults.ecus[a];if(!Array.isArray(v)||!v.length)continue;
     const isNew=v.some(x=>nset.has(a+':'+x.c));
-    rows.push('<li class="'+(isNew?'warn':'')+'"><span class="nm">'+ecuName(a)+' · '+v.length+' lỗi'+(isNew?' · có lỗi mới':'')+'</span><span class="km">'+v.map(x=>hex6(x.c)+' '+faultState(x.s)).join(', ')+'</span></li>');
+    rows.push('<li class="'+(isNew?'warn':'')+'"><span class="nm">'+ecuName(a)+' · '+v.length+' lỗi'+(isNew?' · có lỗi mới':'')+'</span><span class="km">'+v.map(x=>fLabel(a,x)).join(' · ')+'</span></li>');
   }
   const noneAns=faults.total&&!faults.answered;
   ul.innerHTML=rows.length?rows.join(''):'<li><span class="muted">'+(noneAns?'Không hộp nào trả lời nên chưa biết có lỗi hay không. Bấm Quét lỗi khi xe đứng yên, máy nổ.':'Không hộp nào có lỗi'+(faults.total&&faults.answered<faults.total?' trong '+faults.answered+' hộp đã trả lời':'')+'.')+'</span></li>';
@@ -1862,7 +1873,7 @@ $('btnFaultCopy').addEventListener('click',()=>{
   if(!faults){say('Chưa có kết quả quét');return;}
   const nset=new Set(newFaults().map(x=>x.a+':'+x.c));
   const lines=['Lỗi các hộp điều khiển · BMW 320i F30 B48 2016 · quét lúc '+faults.time];
-  for(const a of FAULT_ECUS){const v=faults.ecus[a];if(Array.isArray(v)&&v.length)lines.push(ecuName(a)+' (0x'+hx(a)+'): '+v.map(x=>hex6(x.c)+' '+faultState(x.s)+' [trạng thái '+hx(x.s)+']'+(nset.has(a+':'+x.c)?' MỚI':'')).join(', '));}
+  for(const a of FAULT_ECUS){const v=faults.ecus[a];if(Array.isArray(v)&&v.length)lines.push(ecuName(a)+' (0x'+hx(a)+'): '+v.map(x=>hex6(x.c)+(fName(a,x.c)?' '+fName(a,x.c):'')+' '+faultState(x.s)+' [trạng thái '+hx(x.s)+']'+(nset.has(a+':'+x.c)?' MỚI':'')).join(', '));}
   if(lines.length===1)lines.push('Không hộp nào có lỗi.');
   const text=lines.join('\n');
   try{navigator.clipboard.writeText(text).then(()=>say('Đã sao chép mã lỗi'),()=>say('Không sao chép được'));}catch(e){say('Không sao chép được');}
