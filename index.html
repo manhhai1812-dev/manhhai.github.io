@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đồng hồ phụ F30</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one-column phone dashboard, ordered by what a driver checks first:
@@ -235,8 +239,9 @@ label{font-size:12.5px;color:var(--muted)}
   .dash,.leftcol{display:contents}
   .top{grid-area:top;min-width:0}
   .top>div:first-child,.top .pill{display:none}
-  .conn{width:100%}
-  .top .btn{width:100%;min-height:36px;padding:4px 8px}
+  .conn{width:100%;flex-wrap:nowrap;gap:6px}
+  .top #btnConnect{flex:1;min-width:0;min-height:36px;padding:4px 8px}
+  .top .fs2{display:flex;flex:none;width:36px;height:36px}
 
   .speedcard{grid-area:speed;min-height:0;padding:6px 10px;justify-content:center;position:relative;container-type:inline-size}
   .spd{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) auto;gap:6px}
@@ -262,6 +267,7 @@ label{font-size:12.5px;color:var(--muted)}
   .dash .car{display:none}
   .tires #tFL{grid-column:1;grid-row:1}.tires #tFR{grid-column:2;grid-row:1}.tires #tRL{grid-column:1;grid-row:2}.tires #tRR{grid-column:2;grid-row:2}
   .dash .tire{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 7px;min-height:0}
+  .dash .tire>*{flex:none}
   .dash .tire .pos{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .dash .tire .p{font-size:clamp(20px,min(9vh,7.5vw),34px);line-height:1.05}
   .dash .tire .p small{display:none}
@@ -275,6 +281,38 @@ label{font-size:12.5px;color:var(--muted)}
   .spd{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:8px}
   #vSpeedBig{font-size:clamp(56px,min(22vh,calc((100cqw - 24px) / 1.6)),140px)}
 }
+/* Chia đôi mà khung rất thấp (còn thanh của Chrome): một hàng tốc độ | nhiệt độ bằng số | 4 lốp, dưới là cảnh báo và nút */
+@media (max-height:229px) and (max-width:639px){
+  body{padding-block:4px}
+  .cockpit{height:calc(100vh - 8px);height:calc(100dvh - 8px);min-height:150px;gap:5px;
+    grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;
+    grid-template-areas:"speed temps tires" "warn warn top"}
+  .top #btnConnect,.top .fs2{min-height:30px;height:30px}
+  .top .fs2{width:30px}
+  .warnbar{min-height:30px;padding:2px 10px}
+  .speedcard{padding:4px 8px}
+  .spd{gap:4px}
+  .spd-unit{font-size:10.5px;margin-top:0}
+  #vSpeedBig{font-size:clamp(34px,36vh,90px);font-size:clamp(34px,min(36vh,calc((100cqw - 46px) / 1.6)),90px)}
+  .sign{width:clamp(34px,22vh,46px);font-size:clamp(14px,9vh,20px);border-width:clamp(3px,2vh,5px)}
+  .sign.off{font-size:10px}
+  body.is-demo .speedcard::after{font-size:9.5px;top:2px;left:4px}
+  .dash .gauges{display:flex;flex-direction:column;gap:5px}
+  .dash .gauge{flex:1;min-height:0;justify-content:center;align-items:flex-start;padding:2px 8px}
+  .dash .gauge svg{display:none}
+  .dash .g-name{order:-1;font-size:10.5px;font-weight:500;color:var(--muted)}
+  .dash .g-val{display:block;font-family:var(--f-num);font-weight:600;font-size:clamp(18px,13vh,28px);line-height:1;font-variant-numeric:tabular-nums}
+  .g-val.hot{color:var(--crit)}
+  .tirecard{padding:4px 6px}
+  .tirecard .card-head{display:none}
+  .dash .tires{gap:4px}
+  .dash .tire{padding:2px 6px}
+  .dash .tire .pos{display:none}
+  .dash .tire .p{font-size:clamp(18px,min(12vh,6.5vw),26px)}
+  .dash .tire .t{font-size:10.5px}
+}
+.fs2,.g-val{display:none}
+@media (display-mode:standalone){.top .fs2{display:none}}
 button.sign{padding:0;cursor:pointer;line-height:1}
 button.sign:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
@@ -363,6 +401,7 @@ img{max-width:100%}
     </div>
     <div class="conn">
       <span id="connPill" class="pill">Chưa kết nối</span>
+      <button class="btn icon-btn fs2" id="btnFs2" type="button" aria-label="Toàn khung, ẩn thanh của Chrome" title="Ẩn thanh của Chrome"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button id="btnConnect" class="btn primary" type="button">Kết nối</button>
     </div>
   </header>
@@ -402,11 +441,13 @@ img{max-width:100%}
         <svg id="gCoolant" viewBox="0 0 120 96" role="img" aria-label="Nhiệt độ nước làm mát"></svg>
         <div class="g-name">Nước làm mát</div>
         <div class="g-src" id="srcCoolant">OBD chuẩn · PID 05</div>
+        <div class="g-val" id="gvCoolant">--</div>
       </div>
       <div class="gauge">
         <svg id="gOil" viewBox="0 0 120 96" role="img" aria-label="Nhiệt độ dầu máy"></svg>
         <div class="g-name">Dầu máy</div>
         <div class="g-src" id="srcOil">OBD chuẩn · PID 5C</div>
+        <div class="g-val" id="gvOil">--</div>
       </div>
     </section>
 
@@ -572,9 +613,10 @@ img{max-width:100%}
 
   <footer class="foot">
     <p>Tốc độ trên trang là tốc độ thực đọc từ OBD, thường thấp hơn kim đồng hồ trên xe vài km/h; máy bắn tốc độ cũng đo tốc độ thực. Số chuyển vàng khi còn 3 km/h là chạm giới hạn, chuyển đỏ và bíp khi đã vượt.</p>
-    <p>Bản 5.5 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
+    <p>Bản 5.6 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
     <p>Cảnh báo thiếu nước làm mát, nước rửa kính, dầu máy và lỗi lốp lấy từ lịch sử thông báo của xe, nên chỉ hiện sau khi xe đã báo trên đồng hồ. Áp suất và nhiệt độ 4 lốp đọc từ hộp DSC, nơi chứa chức năng theo dõi áp suất lốp trên F30; đã đối chiếu với iDrive ngày 8/11. Số chỉ cập nhật khi xe chạy, giống iDrive.</p>
     <p>Khi xe tắt máy, trang tự ngừng đọc và ngắt vLinker để không giữ các hộp điều khiển của xe thức, có thể tắt trong Cài đặt. Cổng OBD luôn có điện nên trang không cắt điện vLinker được; vLinker tự ngủ khi không còn ai kết nối và tự thức khi nổ máy.</p>
+    <p>Bản 5.6: khi chia đôi màn hình có nút ẩn thanh địa chỉ và thanh công cụ của Chrome; cài được thành ứng dụng riêng (⋮ → Thêm vào màn hình chính), mở lên không có thanh của Chrome và vẫn mở được khi mất mạng; khung rất thấp thì xếp một hàng, nhiệt độ hiện bằng số.</p>
     <p>Bản 5.5: màn hình gọn khi chia đôi màn hình với Google Maps (khung thấp tới khoảng 1/4 màn hình): tốc độ, biển giới hạn, hai nhiệt độ, 4 lốp, dòng cảnh báo và nút kết nối vừa một khung. Chạm vào biển giới hạn để đổi mức.</p>
     <p>Bản 5.4: thẻ Lỗi hộp điều khiển hiện tên tiếng Việt cho các mã đã tra được (pin chìa khóa, gương chiếu hậu trong, vô lăng, FlexRay, bộ nhớ lỗi đầy).</p>
     <p>Bản 5.3: mục Thông báo của xe hiện cả các thông báo về tình trạng xe trong 300 km gần nhất (pin chìa khóa, má phanh, đèn, bảo dưỡng), không chỉ trong chuyến; tính đúng số km của lịch sử thông báo (thấp hơn số trên đồng hồ 3 km). Quét lỗi ghi rõ bao nhiêu hộp trả lời và chờ đúng cách khi hộp báo đang bận. Bluetooth không còn ghi chồng lệnh; tự thử kết nối lại một lần; tắt cử chỉ kéo xuống để tải lại trang.</p>
@@ -587,7 +629,7 @@ img{max-width:100%}
 <script>
 (function(){
 'use strict';
-const VERSION='Bản 5.5';
+const VERSION='Bản 5.6';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(v,d=0)=>(v==null||!isFinite(v))?'--':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1444,6 +1486,7 @@ function render(){
   document.body.classList.toggle('is-demo',mode==='demo');
   gauge($('gCoolant'),d.coolant,40,130,settings.coolantMax);
   gauge($('gOil'),d.oil,40,150,settings.oilMax);
+  for(const[id,v,mx]of[['gvCoolant',d.coolant,settings.coolantMax],['gvOil',d.oil,settings.oilMax]]){const e=$(id);e.textContent=v==null?'--':fmt(v)+'°';e.classList.toggle('hot',v!=null&&v>=mx);}
   $('srcOil').textContent=mode==='demo'?'Dữ liệu mẫu':oilSrc?oilSrc.label+' · đã đối chiếu':'Chưa đọc được';
   $('srcCoolant').textContent=mode==='demo'?'Dữ liệu mẫu':'OBD chuẩn · PID 05';
   renderSpeed(d.speed);
@@ -1568,13 +1611,16 @@ async function toggleRotate(){
 $('btnRotate').addEventListener('click',toggleRotate);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&rotLocked){rotLocked=false;renderRot();}});
 renderRot();
-$('btnFs').addEventListener('click',()=>{
+/* Toàn màn hình: khi chia đôi màn hình, trang lấp đầy khung và ẩn thanh địa chỉ, thanh công cụ của Chrome */
+function toggleFs(){
   const d=document,el=d.documentElement;
   try{
-    const p=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);
-    if(p&&p.catch)p.catch(()=>{});
+    const p=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});
+    if(p&&p.catch)p.catch(()=>toast('Chrome không cho ẩn thanh ở đây. Cài trang thành ứng dụng: bấm ⋮ rồi Thêm vào màn hình chính.'));
   }catch(e){}
-});
+}
+$('btnFs').addEventListener('click',toggleFs);
+$('btnFs2').addEventListener('click',toggleFs);
 renderLimit();
 
 /* ---------- Ô nhập ---------- */
@@ -1954,6 +2000,7 @@ setLabEnabled();
   try{ok=!!navigator.bluetooth&&window.isSecureContext&&(navigator.bluetooth.getAvailability?await navigator.bluetooth.getAvailability():true);}catch(e){ok=false;}
   $('btNotice').hidden=ok;
 })();
+try{if('serviceWorker'in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 })();
 </script>
 </body>
