@@ -126,7 +126,9 @@ label{font-size:12.5px;color:var(--muted)}
 .speedcard.over{border-color:var(--crit);box-shadow:inset 0 0 0 2px var(--crit),0 0 24px rgba(255,84,70,.22)}
 .spd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .spd-num{display:flex;flex-direction:column;align-items:center;min-width:0}
-#vSpeedBig{font-family:var(--f-num);font-weight:700;font-size:clamp(72px,min(30vw,14vh),160px);line-height:.85;font-variant-numeric:tabular-nums;transition:color .2s}
+/* Số tốc độ to nhất có thể trong ô của nó. --dw: bề ngang của số theo cỡ chữ; 3 chữ số (từ 100 km/h) rộng hơn nên chữ nhỏ lại một chút */
+#vSpeedBig{--dw:1.1;font-family:var(--f-num);font-weight:700;font-size:clamp(80px,min(36vw,17vh),210px);font-size:clamp(80px,min(calc((100vw - 120px) / var(--dw)),17vh),210px);line-height:.85;font-variant-numeric:tabular-nums;transition:color .2s}
+#vSpeedBig.d3{--dw:1.62}
 #vSpeedBig.near{color:var(--warn)}
 #vSpeedBig.over{color:var(--crit)}
 .spd-unit{font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -201,9 +203,9 @@ label{font-size:12.5px;color:var(--muted)}
   .stat .k{font-size:11px}
   .stat .v{font-size:clamp(18px,6.5vh,26px)}
 
-  .speedcard{grid-area:speed;min-height:0;justify-content:space-between;position:relative;container-type:inline-size}
+  .speedcard{grid-area:speed;min-height:0;justify-content:space-between;position:relative;container-type:size}
   .spd{flex:1;min-height:0}
-  #vSpeedBig{font-size:clamp(72px,min(34vh,11vw),180px);font-size:clamp(64px,min(40vh,64cqw - 104px),190px)}
+  #vSpeedBig{font-size:clamp(72px,min(40vh,13vw),200px);font-size:clamp(64px,min(calc((100cqh - 56px) / .9),calc((100cqw - 56px) / var(--dw))),260px)}
   .warnbar{grid-area:warn;min-height:36px;padding:5px 12px}
   body.is-demo .speedcard::after{content:"Dữ liệu mẫu";position:absolute;top:8px;left:10px;font-size:11.5px;line-height:1.4;color:var(--amber);border:1px dashed var(--amber);border-radius:6px;padding:0 6px}
 
@@ -225,7 +227,7 @@ label{font-size:12.5px;color:var(--muted)}
   body{padding-block:6px}
   .wrap{max-width:none;gap:10px}
   .cockpit{display:grid;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:200px;
-    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
     grid-template-areas:"speed tires" "temps tires" "warn top";gap:6px}
   #btNotice,#demoBanner{display:none}
   .dash,.leftcol{display:contents}
@@ -235,11 +237,11 @@ label{font-size:12.5px;color:var(--muted)}
   .top #btnConnect{flex:1;min-width:0;min-height:36px;padding:4px 8px}
   .top .fs2{display:flex;flex:none;width:36px;height:36px}
 
-  .speedcard{grid-area:speed;min-height:0;padding:6px 10px;justify-content:center;position:relative;container-type:inline-size}
+  .speedcard{grid-area:speed;min-height:0;padding:6px 10px;justify-content:center;position:relative;container-type:size}
   .spd{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);gap:6px}
   .spd-tools,.spd-real{display:none}
   .spd-unit{margin-top:2px;font-size:11.5px}
-  #vSpeedBig{font-size:clamp(44px,34vh,150px);font-size:clamp(44px,min(34vh,calc((100cqw - 24px) / 1.6)),150px)}
+  #vSpeedBig{font-size:clamp(44px,40vh,160px);font-size:clamp(44px,min(calc((100cqh - 18px) / .9),calc((100cqw - 4px) / var(--dw))),240px)}
   body.is-demo .speedcard::after{content:"Dữ liệu mẫu";position:absolute;top:4px;left:6px;font-size:10.5px;line-height:1.4;color:var(--amber);border:1px dashed var(--amber);border-radius:5px;padding:0 5px}
 
   .dash .gauges{grid-area:temps;gap:6px}
@@ -270,7 +272,7 @@ label{font-size:12.5px;color:var(--muted)}
 @media (max-height:229px) and (max-width:639px){
   body{padding-block:4px}
   .cockpit{height:calc(100vh - 8px);height:calc(100dvh - 8px);min-height:150px;gap:5px;
-    grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.6fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;
     grid-template-areas:"speed temps tires" "warn warn top"}
   .top #btnConnect,.top .fs2{min-height:30px;height:30px}
   .top .fs2{width:30px}
@@ -278,7 +280,7 @@ label{font-size:12.5px;color:var(--muted)}
   .speedcard{padding:4px 8px}
   .spd{gap:4px}
   .spd-unit{font-size:10.5px;margin-top:0}
-  #vSpeedBig{font-size:clamp(34px,40vh,100px);font-size:clamp(34px,min(40vh,calc((100cqw - 16px) / 1.6)),100px)}
+  #vSpeedBig{font-size:clamp(34px,45vh,120px);font-size:clamp(34px,min(calc((100cqh - 16px) / .9),calc((100cqw - 4px) / var(--dw))),200px)}
   body.is-demo .speedcard::after{font-size:9.5px;top:2px;left:4px}
   .dash .gauges{display:flex;flex-direction:column;gap:5px}
   .dash .gauge{flex:1;min-height:0;justify-content:center;align-items:flex-start;padding:2px 8px}
@@ -591,9 +593,10 @@ img{max-width:100%}
 
   <footer class="foot">
     <p>Tốc độ trên trang là tốc độ thực đọc từ OBD, thường thấp hơn kim đồng hồ trên xe vài km/h; máy bắn tốc độ cũng đo tốc độ thực.</p>
-    <p>Bản 5.7 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
+    <p>Bản 5.8 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
     <p>Cảnh báo thiếu nước làm mát, nước rửa kính, dầu máy và lỗi lốp lấy từ lịch sử thông báo của xe, nên chỉ hiện sau khi xe đã báo trên đồng hồ. Áp suất và nhiệt độ 4 lốp đọc từ hộp DSC, nơi chứa chức năng theo dõi áp suất lốp trên F30; đã đối chiếu với iDrive ngày 8/11. Số chỉ cập nhật khi xe chạy, giống iDrive.</p>
     <p>Khi xe tắt máy, trang tự ngừng đọc và ngắt vLinker để không giữ các hộp điều khiển của xe thức, có thể tắt trong Cài đặt. Cổng OBD luôn có điện nên trang không cắt điện vLinker được; vLinker tự ngủ khi không còn ai kết nối và tự thức khi nổ máy.</p>
+    <p>Bản 5.8: số tốc độ to hơn ở mọi kiểu màn hình, tự lấp đầy ô của nó; từ 100 km/h số nhỏ lại một chút để vừa 3 chữ số.</p>
     <p>Bản 5.7: bỏ phần giới hạn tốc độ (biển, hàng nút chọn mức, bíp), vì trang không biết giới hạn của đoạn đường đang đi.</p>
     <p>Bản 5.6: khi chia đôi màn hình có nút ẩn thanh địa chỉ và thanh công cụ của Chrome; cài được thành ứng dụng riêng (⋮ → Thêm vào màn hình chính), mở lên không có thanh của Chrome và vẫn mở được khi mất mạng; khung rất thấp thì xếp một hàng, nhiệt độ hiện bằng số.</p>
     <p>Bản 5.5: màn hình gọn khi chia đôi màn hình với Google Maps (khung thấp tới khoảng 1/4 màn hình): tốc độ, biển giới hạn, hai nhiệt độ, 4 lốp, dòng cảnh báo và nút kết nối vừa một khung. Chạm vào biển giới hạn để đổi mức.</p>
@@ -608,7 +611,7 @@ img{max-width:100%}
 <script>
 (function(){
 'use strict';
-const VERSION='Bản 5.7';
+const VERSION='Bản 5.8';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(v,d=0)=>(v==null||!isFinite(v))?'--':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1500,7 +1503,7 @@ function render(){
 }
 
 /* ---------- Tốc độ ---------- */
-function renderSpeed(v){$('vSpeedBig').textContent=fmt(v);}
+function renderSpeed(v){const b=$('vSpeedBig');b.textContent=fmt(v);b.classList.toggle('d3',v!=null&&v>=100);}
 $('warnBar').addEventListener('click',()=>{$('ccCard').scrollIntoView({behavior:'smooth',block:'start'});});
 /* Nút xoay ngang: Chrome Android chỉ cho khóa chiều màn hình khi đang toàn màn hình */
 const ROT_LAND='<path d="M3 8h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3z"/><path d="M7 4h10a4 4 0 0 1 4 4v1"/><path d="M19 7l2 2 2-2"/>';
