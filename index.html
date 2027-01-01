@@ -221,14 +221,14 @@ label{font-size:12.5px;color:var(--muted)}
   .dash .tire .t{font-size:clamp(11px,4vh,15px)}
 }
 /* Chia đôi màn hình (ví dụ nửa dưới, Google Maps ở nửa trên): cửa sổ vừa thấp vừa hẹp.
-   Chỉ giữ thứ cần liếc khi lái, vừa đúng một khung: tốc độ thật to, 4 lốp, ô số nước mát, dầu, xăng, ắc quy, dòng cảnh báo, nút kết nối.
-   Kéo xuống vẫn thấy đủ các thẻ khác. */
+   Chỉ giữ thứ cần liếc khi lái, vừa đúng một khung. Cột trái: số tốc độ, ngay dưới là xăng và ắc quy, rồi hai đồng hồ nhiệt độ.
+   Cột phải: 4 lốp. Hàng cuối: dòng cảnh báo và nút kết nối. Kéo xuống vẫn thấy đủ các thẻ khác. */
 @media (max-height:560px) and (max-width:639px){
   body{padding-block:6px}
   .wrap{max-width:none;gap:10px}
   .cockpit{display:grid;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:200px;
-    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
-    grid-template-areas:"speed tires" "temps stats" "warn top";gap:6px}
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;
+    grid-template-areas:"speed tires" "stats tires" "temps tires" "warn top";gap:6px}
   #btNotice,#demoBanner{display:none}
   .dash,.leftcol{display:contents}
   .top{grid-area:top;min-width:0}
@@ -237,28 +237,29 @@ label{font-size:12.5px;color:var(--muted)}
   .top #btnConnect{flex:1;min-width:0;min-height:36px;padding:4px 8px}
   .top .fs2{display:flex;flex:none;width:36px;height:36px}
 
-  .speedcard{grid-area:speed;min-height:0;padding:6px 10px;justify-content:center;position:relative;container-type:size}
+  .speedcard{grid-area:speed;min-height:0;justify-content:center;position:relative;container-type:size}
+  .dash .speedcard{padding:6px 10px}
   .spd{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);gap:6px}
   .spd-tools,.spd-real{display:none}
   .spd-unit{margin-top:2px;font-size:11.5px}
   #vSpeedBig{font-size:clamp(44px,40vh,160px);font-size:clamp(44px,min(calc((100cqh - 18px) / .9),calc((100cqw - 4px) / var(--dw))),240px)}
   body.is-demo .speedcard::after{content:"Mẫu";position:absolute;bottom:4px;left:6px;font-size:10.5px;line-height:1.4;color:var(--amber);border:1px dashed var(--amber);border-radius:5px;padding:0 5px}
 
-  /* ô số: nhiệt độ (thay đồng hồ kim) và xăng, ắc quy */
-  .dash .gauges{grid-area:temps;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .dash .gauge{padding:4px 8px;align-items:flex-start;justify-content:center;gap:1px}
-  .dash .gauge svg,.dash .g-src{display:none}
-  .dash .g-name{order:-1;font-size:11px;font-weight:500;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .dash .g-val{display:block;font-family:var(--f-num);font-weight:600;font-size:clamp(20px,8vh,32px);line-height:1;font-variant-numeric:tabular-nums}
-  .g-val.hot{color:var(--crit)}
+  /* xăng, ắc quy: hai ô cạnh nhau, chữ nhỏ ở trên, số to ở dưới để liếc là đọc được */
   .dash .stats,.dash .stats.has-fuel{grid-area:stats;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;background:none;border:0;border-radius:0}
   .dash .stats:not(.has-fuel){grid-template-columns:minmax(0,1fr)}
   .stats .stat:nth-child(-n+2){display:none}
   .stats #statFuel{order:-1}
-  .stats .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 8px;align-content:center;column-gap:3px}
-  .stat .k{font-size:11px;line-height:1.2}
-  .stat .v{font-size:clamp(20px,8vh,32px);line-height:1}
-  .stat .u{font-size:11px}
+  .stats .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px 10px;align-content:center;column-gap:3px}
+  .stat .k{font-size:12px;line-height:1.2}
+  .stat .v{font-size:clamp(22px,9vh,32px);line-height:1.05}
+  .stat .u{font-size:12px}
+
+  .dash .gauges{grid-area:temps;gap:6px}
+  .dash .gauge{padding:3px 6px 4px;gap:0}
+  .dash .gauge svg{height:clamp(40px,16vh,72px);width:auto;max-width:100%}
+  .dash .g-name{font-size:11.5px;line-height:1.25}
+  .dash .g-src{display:none}
 
   .tirecard{grid-area:tires;display:flex;flex-direction:column;min-height:0;padding:6px 8px}
   .tirecard .card-head{margin-bottom:4px}
@@ -282,35 +283,47 @@ label{font-size:12.5px;color:var(--muted)}
   .tirecard .card-head{display:none}
   .dash .tire .pos{display:none}
 }
-/* Chia đôi mà khung rất thấp: một hàng tốc độ | nước mát, dầu | xăng, ắc quy | 4 lốp, dưới là cảnh báo và nút */
-@media (max-height:229px) and (max-width:639px){
+/* Chia đôi mà khung thấp: cột tốc độ (dưới là xăng, ắc quy) | nước mát, dầu bằng số | 4 lốp; dưới cùng là cảnh báo và nút */
+@media (max-height:280px) and (max-width:639px){
   body{padding-block:4px}
   .cockpit{height:calc(100vh - 8px);height:calc(100dvh - 8px);min-height:150px;gap:5px;
-    grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,.55fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr) auto;
-    grid-template-areas:"speed temps stats tires" "warn warn warn top"}
+    grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto auto;
+    grid-template-areas:"speed temps tires" "stats temps tires" "warn warn top"}
   .top #btnConnect,.top .fs2{min-height:30px;height:30px}
   .top .fs2{width:30px}
-  .top #btnConnect{padding:2px 6px}
   .warnbar{min-height:30px;padding:2px 10px}
-  .speedcard{padding:4px 8px}
+  .dash .speedcard{padding:4px 8px}
   .spd{gap:4px}
   .spd-unit{font-size:10.5px;margin-top:0}
   #vSpeedBig{font-size:clamp(34px,45vh,120px);font-size:clamp(34px,min(calc((100cqh - 16px) / .9),calc((100cqw - 4px) / var(--dw))),200px)}
   body.is-demo .speedcard::after{font-size:9.5px;bottom:2px;left:4px}
-  .dash .gauges,.dash .stats,.dash .stats.has-fuel{display:flex;flex-direction:column;gap:5px}
-  .dash .gauge,.stats .stat{flex:1;min-height:0;padding:2px 5px;border-radius:10px}
-  .dash .g-name{font-size:0}
-  .dash .g-name::before{content:attr(data-short);font-size:10px}
-  .stat .k{font-size:10px}
-  .dash .g-val,.stat .v{font-size:clamp(16px,min(12vh,5.6vw),24px)}
-  .stat .u{font-size:10px}
+  /* xăng, ắc quy: mỗi ô một dòng, chữ nhỏ bên trái, số to bên phải */
+  .dash .stats,.dash .stats.has-fuel{display:flex;flex-direction:column;gap:5px}
+  .stats .stat{padding:1px 8px;border-radius:10px;flex-wrap:nowrap;align-items:baseline}
+  .stat .k{flex:1 1 auto;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .v{font-size:clamp(20px,min(12vh,7vw),28px)}
+  .stat .u{font-size:11px}
+  .dash .gauges{display:flex;flex-direction:column;gap:5px}
+  .dash .gauge{flex:1;min-height:0;justify-content:center;align-items:flex-start;padding:2px 8px}
+  .dash .gauge svg{display:none}
+  .dash .g-name{order:-1;font-size:10.5px;font-weight:500;color:var(--muted)}
+  .dash .g-val{display:block;font-family:var(--f-num);font-weight:600;font-size:clamp(18px,13vh,28px);line-height:1;font-variant-numeric:tabular-nums}
+  .g-val.hot{color:var(--crit)}
   .tirecard{padding:4px 6px}
   .tirecard .card-head{display:none}
   .dash .tires{gap:4px}
-  .dash .tire{padding:2px 4px}
+  .dash .tire{padding:2px 6px}
   .dash .tire .pos{display:none}
-  .dash .tire .p{font-size:clamp(15px,min(12vh,4.8vw),26px)}
-  .dash .tire .t{font-size:10px}
+  .dash .tire .p{font-size:clamp(18px,min(12vh,6.5vw),26px)}
+  .dash .tire .t{font-size:10.5px}
+}
+/* Khung rất thấp: xăng và ắc quy đứng cạnh nhau, chữ trên số dưới, để số tốc độ còn đủ cao */
+@media (max-height:199px) and (max-width:639px){
+  .dash .stats.has-fuel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .stat{flex-wrap:wrap;padding:1px 6px}
+  .stat .k{flex:0 0 100%;font-size:10.5px;line-height:1.15}
+  .stat .v{font-size:clamp(18px,min(12vh,5.6vw),24px);line-height:1}
+  .stat .u{font-size:10px}
 }
 .stat .v.warn{color:var(--warn)}.stat .v.crit{color:var(--crit)}
 .fs2,.g-val{display:none}
@@ -610,9 +623,10 @@ img{max-width:100%}
 
   <footer class="foot">
     <p>Tốc độ trên trang là tốc độ thực đọc từ OBD, thường thấp hơn kim đồng hồ trên xe vài km/h; máy bắn tốc độ cũng đo tốc độ thực.</p>
-    <p>Bản 5.9 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
+    <p>Bản 6.0 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
     <p>Cảnh báo thiếu nước làm mát, nước rửa kính, dầu máy và lỗi lốp lấy từ lịch sử thông báo của xe, nên chỉ hiện sau khi xe đã báo trên đồng hồ. Áp suất và nhiệt độ 4 lốp đọc từ hộp DSC, nơi chứa chức năng theo dõi áp suất lốp trên F30; đã đối chiếu với iDrive ngày 8/11. Số chỉ cập nhật khi xe chạy, giống iDrive.</p>
     <p>Khi xe tắt máy, trang tự ngừng đọc và ngắt vLinker để không giữ các hộp điều khiển của xe thức, có thể tắt trong Cài đặt. Cổng OBD luôn có điện nên trang không cắt điện vLinker được; vLinker tự ngủ khi không còn ai kết nối và tự thức khi nổ máy.</p>
+    <p>Bản 6.0: khi chia đôi màn hình, nước mát, dầu, lốp trở về cỡ và chỗ như trước; xăng và ắc quy nằm ngay dưới số tốc độ, số to.</p>
     <p>Bản 5.9: khi chia đôi màn hình, số tốc độ to hơn nữa, nhiệt độ hiện bằng ô số, thêm ô xăng và ắc quy (đổi màu vàng/đỏ theo ngưỡng cảnh báo); ứng dụng đã cài luôn lấy bản mới nhất khi có mạng.</p>
     <p>Bản 5.8: số tốc độ to hơn ở mọi kiểu màn hình, tự lấp đầy ô của nó; từ 100 km/h số nhỏ lại một chút để vừa 3 chữ số.</p>
     <p>Bản 5.7: bỏ phần giới hạn tốc độ (biển, hàng nút chọn mức, bíp), vì trang không biết giới hạn của đoạn đường đang đi.</p>
@@ -629,7 +643,7 @@ img{max-width:100%}
 <script>
 (function(){
 'use strict';
-const VERSION='Bản 5.9';
+const VERSION='Bản 6.0';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(v,d=0)=>(v==null||!isFinite(v))?'--':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
