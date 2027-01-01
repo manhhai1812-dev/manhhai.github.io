@@ -179,7 +179,7 @@ label{font-size:12.5px;color:var(--muted)}
 }
 /* Xoay ngang: màn hình buồng lái vừa đúng một màn hình.
    Trái: hai đồng hồ nhiệt độ và thông số máy. Giữa: tốc độ, giới hạn, dòng cảnh báo. Phải: sơ đồ 4 lốp như iDrive. */
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (min-width:640px){
   body{padding-block:8px}
   .wrap{max-width:none;gap:12px}
   .cockpit{display:grid;height:calc(100vh - 16px);height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:290px;
@@ -222,6 +222,61 @@ label{font-size:12.5px;color:var(--muted)}
   .dash .tire .p small{display:none}
   .dash .tire .t{font-size:clamp(11px,4vh,15px)}
 }
+/* Chia đôi màn hình (ví dụ nửa dưới, Google Maps ở nửa trên): cửa sổ vừa thấp vừa hẹp.
+   Chỉ giữ thứ cần liếc khi lái, vừa đúng một khung: tốc độ và biển giới hạn, hai nhiệt độ, 4 lốp, dòng cảnh báo, nút kết nối.
+   Chạm vào biển giới hạn để đổi mức. Kéo xuống vẫn thấy đủ các thẻ khác. */
+@media (max-height:560px) and (max-width:639px){
+  body{padding-block:6px}
+  .wrap{max-width:none;gap:10px}
+  .cockpit{display:grid;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:200px;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
+    grid-template-areas:"speed tires" "temps tires" "warn top";gap:6px}
+  #btNotice,#demoBanner{display:none}
+  .dash,.leftcol{display:contents}
+  .top{grid-area:top;min-width:0}
+  .top>div:first-child,.top .pill{display:none}
+  .conn{width:100%}
+  .top .btn{width:100%;min-height:36px;padding:4px 8px}
+
+  .speedcard{grid-area:speed;min-height:0;padding:6px 10px;justify-content:center;position:relative;container-type:inline-size}
+  .spd{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .spd-tools,.limits,.spd-real{display:none}
+  .spd-unit{margin-top:2px;font-size:11.5px}
+  #vSpeedBig{font-size:clamp(44px,30vh,130px);font-size:clamp(44px,min(30vh,calc((100cqw - 72px) / 1.6)),130px)}
+  .sign{width:clamp(44px,17vh,72px);font-size:clamp(18px,7vh,32px);border-width:clamp(4px,1.6vh,7px)}
+  .sign.off{font-size:11px}
+  body.is-demo .speedcard::after{content:"Dữ liệu mẫu";position:absolute;top:4px;left:6px;font-size:10.5px;line-height:1.4;color:var(--amber);border:1px dashed var(--amber);border-radius:5px;padding:0 5px}
+
+  .dash .gauges{grid-area:temps;gap:6px}
+  .dash .gauge{padding:3px 6px 4px;gap:0}
+  .dash .gauge svg{height:clamp(40px,16vh,72px);width:auto;max-width:100%}
+  .dash .g-name{font-size:11.5px;line-height:1.25}
+  .dash .g-src{display:none}
+  .stats{display:none}
+
+  .tirecard{grid-area:tires;display:flex;flex-direction:column;min-height:0;padding:6px 8px}
+  .tirecard .card-head{margin-bottom:4px}
+  .tirecard h2{font-size:12px;letter-spacing:.1em}
+  .tirecard .hint{display:none}
+  .dash .tires{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+  .dash .car{display:none}
+  .tires #tFL{grid-column:1;grid-row:1}.tires #tFR{grid-column:2;grid-row:1}.tires #tRL{grid-column:1;grid-row:2}.tires #tRR{grid-column:2;grid-row:2}
+  .dash .tire{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 7px;min-height:0}
+  .dash .tire .pos{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .dash .tire .p{font-size:clamp(20px,min(9vh,7.5vw),34px);line-height:1.05}
+  .dash .tire .p small{display:none}
+  .dash .tire .t{font-size:clamp(10.5px,3.6vh,13px)}
+
+  .warnbar{grid-area:warn;min-height:36px;padding:4px 10px;font-size:12.5px;gap:8px}
+  .warnbar .more{display:none}
+}
+/* Chia đôi nhưng khung cao hơn: xếp biển giới hạn dưới số tốc độ để số to hơn */
+@media (min-height:420px) and (max-height:560px) and (max-width:639px){
+  .spd{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:8px}
+  #vSpeedBig{font-size:clamp(56px,min(22vh,calc((100cqw - 24px) / 1.6)),140px)}
+}
+button.sign{padding:0;cursor:pointer;line-height:1}
+button.sign:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
 /* tires */
 .tires{display:grid;grid-template-columns:1fr 64px 1fr;grid-template-rows:auto auto;gap:10px;align-items:center}
@@ -328,8 +383,8 @@ img{max-width:100%}
   <div class="dash">
     <section class="card speedcard" id="speedCard" aria-label="Tốc độ">
       <div class="spd">
-        <div class="spd-num"><span id="vSpeedBig">--</span><span class="spd-unit">km/h · tốc độ thực</span></div>
-        <div class="sign off" id="speedSign">Tắt</div>
+        <div class="spd-num"><span id="vSpeedBig">--</span><span class="spd-unit">km/h<span class="spd-real"> · tốc độ thực</span></span></div>
+        <button type="button" class="sign off" id="speedSign" aria-label="Giới hạn tốc độ, chạm để đổi mức" title="Chạm để đổi mức giới hạn">Tắt</button>
         <div class="spd-tools">
           <button class="btn icon-btn" id="btnBeep" type="button" aria-pressed="true" aria-label="Bíp khi vượt giới hạn" title="Bíp khi vượt giới hạn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
           <button class="btn icon-btn" id="btnFs" type="button" aria-label="Toàn màn hình" title="Toàn màn hình"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -517,9 +572,10 @@ img{max-width:100%}
 
   <footer class="foot">
     <p>Tốc độ trên trang là tốc độ thực đọc từ OBD, thường thấp hơn kim đồng hồ trên xe vài km/h; máy bắn tốc độ cũng đo tốc độ thực. Số chuyển vàng khi còn 3 km/h là chạm giới hạn, chuyển đỏ và bíp khi đã vượt.</p>
-    <p>Bản 5.4 · 28/11/2026. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
+    <p>Bản 5.5 · 01/01/2027. Nước mát, vòng tua, tốc độ, khí nạp đọc bằng mã OBD chuẩn. Nhiệt độ dầu dùng mã PID 5C, đã đối chiếu ngày 7/11: trang đọc 112°C, mã riêng của BMW cũng ra 112.5°C, kim đồng hồ xe gần vạch 120.</p>
     <p>Cảnh báo thiếu nước làm mát, nước rửa kính, dầu máy và lỗi lốp lấy từ lịch sử thông báo của xe, nên chỉ hiện sau khi xe đã báo trên đồng hồ. Áp suất và nhiệt độ 4 lốp đọc từ hộp DSC, nơi chứa chức năng theo dõi áp suất lốp trên F30; đã đối chiếu với iDrive ngày 8/11. Số chỉ cập nhật khi xe chạy, giống iDrive.</p>
     <p>Khi xe tắt máy, trang tự ngừng đọc và ngắt vLinker để không giữ các hộp điều khiển của xe thức, có thể tắt trong Cài đặt. Cổng OBD luôn có điện nên trang không cắt điện vLinker được; vLinker tự ngủ khi không còn ai kết nối và tự thức khi nổ máy.</p>
+    <p>Bản 5.5: màn hình gọn khi chia đôi màn hình với Google Maps (khung thấp tới khoảng 1/4 màn hình): tốc độ, biển giới hạn, hai nhiệt độ, 4 lốp, dòng cảnh báo và nút kết nối vừa một khung. Chạm vào biển giới hạn để đổi mức.</p>
     <p>Bản 5.4: thẻ Lỗi hộp điều khiển hiện tên tiếng Việt cho các mã đã tra được (pin chìa khóa, gương chiếu hậu trong, vô lăng, FlexRay, bộ nhớ lỗi đầy).</p>
     <p>Bản 5.3: mục Thông báo của xe hiện cả các thông báo về tình trạng xe trong 300 km gần nhất (pin chìa khóa, má phanh, đèn, bảo dưỡng), không chỉ trong chuyến; tính đúng số km của lịch sử thông báo (thấp hơn số trên đồng hồ 3 km). Quét lỗi ghi rõ bao nhiêu hộp trả lời và chờ đúng cách khi hộp báo đang bận. Bluetooth không còn ghi chồng lệnh; tự thử kết nối lại một lần; tắt cử chỉ kéo xuống để tải lại trang.</p>
     <p>Bản 5.2: màn hình ngang dạng buồng lái, tự đổi khi xoay điện thoại; nút xoay cạnh nút toàn màn hình để khóa ngang mà không cần bật tự động xoay.</p>
@@ -531,7 +587,7 @@ img{max-width:100%}
 <script>
 (function(){
 'use strict';
-const VERSION='Bản 5.4';
+const VERSION='Bản 5.5';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(v,d=0)=>(v==null||!isFinite(v))?'--':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1463,6 +1519,13 @@ for(const v of LIMITS){
   b.addEventListener('click',()=>{ensureAudio();settings.speedLimit=v;saveSettings();renderLimit();render();});
   $('limits').appendChild(b);
 }
+/* Chạm biển giới hạn để chuyển sang mức kế tiếp; cần khi chia đôi màn hình, lúc hàng nút mức bị ẩn */
+$('speedSign').addEventListener('click',()=>{
+  ensureAudio();
+  const i=LIMITS.indexOf(settings.speedLimit);
+  settings.speedLimit=LIMITS[(i+1)%LIMITS.length];
+  saveSettings();renderLimit();render();
+});
 const BELL_PATHS='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
 function renderBeep(){
   const b=$('btnBeep');
